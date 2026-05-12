@@ -87,6 +87,12 @@ class DistillationLossConfig(BaseConfig):
 
     def __post_init__(self):
         self._mutable_fields.add("loss_settings")
+
+        if self.loss_mode.startswith("e1_onpolicy_"):
+            from experiments.E1_filtered_delta_opd.src.on_policy.losses import register_e1_onpolicy_losses
+
+            register_e1_onpolicy_losses()
+
         from verl.trainer.distillation.losses import DistillationLossSettings, get_distillation_loss_settings
 
         self.loss_settings: DistillationLossSettings = get_distillation_loss_settings(self.loss_mode)
